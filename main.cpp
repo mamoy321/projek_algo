@@ -11,12 +11,13 @@ struct Ruangan {
     string NPM;
 };
 void garis() {
-    cout << "===============================================" << endl;
+    cout << "================================================" << endl;
 }
 
 //Bismilah
 int main () {
     int pilihMenu;
+    string dadftarMenu[4] = {"Absen", "Pinjam Kelas", "Cek Kelas", "Exit"};
     Ruangan daftarRuangan[8] {
         {"Lab Komputer", "Terpakai", "Amirudin", "2671020018"},
         {"Lab Multimedia", "Kosong", "Kosong", "kosong"},
@@ -29,12 +30,13 @@ int main () {
     };
     system("cls");
     garis();
-    cout << "                     MENU" << endl;
+    // cout << "                     MENU" << endl;
+    cout << setw(31) << right << "DASHBOARD UTAMA" << endl;
     garis();
-    cout << "1. Absen" << endl;
-    cout << "2. Cek Kelas" << endl;
-    cout << "3. Pinjam Kelas" << endl;
-    cout << "4. Exit" << endl;
+    for (int i = 0; i < 4; i++) {
+        cout << left << i + 1 << setw(4) << ". " << dadftarMenu[i] << endl; 
+    }
+    cout << string(48, '=') << endl;
     cout << "Pilih menu: ";
     cin >> pilihMenu;
     if (cin.fail()){
