@@ -17,13 +17,17 @@ void garis() {
 //Bismilah
 int main () {
     int pilihMenu;
-    Ruangan daftarRuangan[5] {
-        {"Lab Komputer   ", "Kosong", "Kosong  ", "kosong"},
-        {"Lab Multimedia ", "Kosong", "Kosong  ", "kosong"},
-        {"Lab Pemrograman", "Kosong", "Kosong  ", "kosong"},
-        {"Kelas 1.1      ", "Kosong", "Kosong  ", "kosong"},
-        {"Kelas 2.1      ", "Kosong", "Kosong  ", "kosong"}
+    Ruangan daftarRuangan[8] {
+        {"Lab Komputer", "Terpakai", "Amirudin", "2671020018"},
+        {"Lab Multimedia", "Kosong", "Kosong", "kosong"},
+        {"Lab Pemrograman", "Kosong", "Kosong", "kosong"},
+        {"Kelas 1.1", "Kosong", "Kosong", "kosong"},
+        {"Kelas 1.2", "Kosong", "Kosong", "kosong"},
+        {"Kelas 1.3", "Kosong", "Kosong", "kosong"},
+        {"Kelas 1.4", "Kosong", "Kosong", "kosong"},
+        {"Kelas 2.1", "Kosong", "Kosong", "kosong"}
     };
+    system("cls");
     garis();
     cout << "                     MENU" << endl;
     garis();
@@ -50,12 +54,15 @@ int main () {
         case 2:
         do {
             system("cls");
-            cout << "====================================" << " Pinjam Ruangan" << " =====================================" << endl;
-            cout << "=========================================================================================" << endl;
-            for (int i = 0; i < 5; i++) {
-                cout << left << i + 1 << ". Ruang: " << setw(17) << daftarRuangan[i].namaRuang << " | Status: " << setw(10) << daftarRuangan[i].status << " | Nama Peminjam: " << setw(15) << daftarRuangan[i].namaPeminjam << " | NPM: " << daftarRuangan[i].NPM << endl;
+            cout << string(75, '=') << endl;
+            cout << left << setw(4) << "NO" << setw(18) << "Ruangan" << setw(12) << "Status" << setw(22) << "Nama Peminjam" << setw(15) << "NPM" << endl;
+            cout << string(75, '-') << endl;
+            for (int i = 0; i < 8; i++) {
+                cout << left << setw(4) << i + 1 << setw(18) << daftarRuangan[i].namaRuang << setw(12) << daftarRuangan[i].status << setw(22) << daftarRuangan[i].namaPeminjam << setw(15) << daftarRuangan[i].NPM << endl;
             }
-            cout << "6. Exit" << endl;
+            cout << string(75, '-') << endl;
+            cout << "6.  Exit" << endl;
+            cout << string(75, '=') << endl;
             cout << "Pilih ruangan: ";
             cin >> pilihMenu;
             if (cin.fail()) {
@@ -68,9 +75,10 @@ int main () {
             }
             if (pilihMenu >= 1 && pilihMenu <= 5) {
                 cout << "Memilih ruang: " << daftarRuangan[pilihMenu - 1].namaRuang << endl;
-                cout << "Cek status ruang...." << endl;
+                this_thread::sleep_for(chrono::seconds(1));
+                cout << "Cek status ruang.... ";
                 this_thread::sleep_for(chrono::seconds(2));
-                cout << "Ruangan " << daftarRuangan[pilihMenu - 1].status << "....." << endl;
+                cout << "(" << "Ruangan " << daftarRuangan[pilihMenu - 1].status << ")" << endl;
                 this_thread::sleep_for(chrono::seconds(2));
                 if (daftarRuangan[pilihMenu - 1].status == "Kosong") {
                     system("cls");
@@ -85,6 +93,11 @@ int main () {
                     daftarRuangan[pilihMenu - 1].status = "Terpakai";
                     this_thread::sleep_for(chrono::seconds(2));
                     
+                } else if (daftarRuangan[pilihMenu - 1].status == "Terpakai") {
+                    cout << string(75, '=') << endl;
+                    cout << "Maaf ruangan sudah terpakai...." << endl;
+                    cout << string(75, '=') << endl;
+                    this_thread::sleep_for(chrono::seconds(4));
                 }
             }
         } while (pilihMenu != 6);
