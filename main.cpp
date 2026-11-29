@@ -41,16 +41,16 @@ int main () {
         {"Lab Komputer", "Terpakai", "Amirudin", "2671020018"},
         {"Lab Multimedia", "Kosong", "Kosong", "kosong"},
         {"Lab Pemrograman", "Kosong", "Kosong", "kosong"},
-        {"Kelas 1.1", "Kosong", "Kosong", "kosong"},
-        {"Kelas 1.2", "Kosong", "Kosong", "kosong"},
-        {"Kelas 1.3", "Kosong", "Kosong", "kosong"},
-        {"Kelas 1.4", "Kosong", "Kosong", "kosong"},
-        {"Kelas 2.1", "Kosong", "Kosong", "kosong"},
-        {"Kelas 2.2", "Kosong", "Kosong", "kosong"},
-        {"Kelas 2.3", "Kosong", "Kosong", "kosong"},
-        {"Kelas 2.4", "Kosong", "Kosong", "kosong"},
-        {"Kelas 2.5", "Kosong", "Kosong", "kosong"},
-        {"Kelas 2.6", "Kosong", "Kosong", "kosong"}
+        {"Kelas 1.1", "Kosong", "Kosong", "Kosong"},
+        {"Kelas 1.2", "Kosong", "Kosong", "Kosong"},
+        {"Kelas 1.3", "Kosong", "Kosong", "Kosong"},
+        {"Kelas 1.4", "Kosong", "Kosong", "Kosong"},
+        {"Kelas 2.1", "Kosong", "Kosong", "Kosong"},
+        {"Kelas 2.2", "Kosong", "Kosong", "Kosong"},
+        {"Kelas 2.3", "Kosong", "Kosong", "Kosong"},
+        {"Kelas 2.4", "Kosong", "Kosong", "Kosong"},
+        {"Kelas 2.5", "Kosong", "Kosong", "Kosong"},
+        {"Kelas 2.6", "Kosong", "Kosong", "Kosong"}
     };
     do {
         system("cls");
@@ -111,20 +111,38 @@ int main () {
                         system("cls");
                         cin.ignore(1000, '\n');
                         garis();
-                        // cout << "             INPUT DATA PEMINJAM" << endl;
                         cout << setw(32) << right << "INPUT DATA PEMINJAM" << endl;
                         garis();
                         cout << "Nama       : ";
                         getline(cin, daftarRuangan[pilihRuang - 1].namaPeminjam);
+                        string npmBaru;
+                        bool npmValid;
                         do {
+                            npmValid = true;
                             cout << "NPM        : ";
-                            getline(cin, daftarRuangan[pilihRuang - 1].NPM);
-                            if (!hanyaAngka(daftarRuangan[pilihRuang - 1].NPM)) {
-                                cout << "NPM BERUPA ANGKA..." << endl;
-                                }
-                        } while (!hanyaAngka(daftarRuangan[pilihRuang - 1].NPM));
+                            getline(cin, npmBaru);
+
+                            if (!hanyaAngka(npmBaru)) {
+                                cout << "[!] NPM harus berupa angka!" << endl;
+                                npmValid = false;
+                            } else if (npmSudahAda(daftarRuangan, 13, npmBaru)) {
+                                cout << "[!] NPM " << npmBaru << " sudah mem-booking ruanagan lain!" << endl;
+                                npmValid = false;
+                            }
+                        } while (!npmValid);
+                        daftarRuangan[pilihRuang - 1].NPM = npmBaru;
                         daftarRuangan[pilihRuang - 1].status = "Terpakai";
+                        cout << "\nBerhasil booking " << daftarRuangan[pilihRuang - 1].namaRuang << "!" << endl;
                         this_thread::sleep_for(chrono::seconds(2));
+                        // do {
+                        //     cout << "NPM        : ";
+                        //     getline(cin, daftarRuangan[pilihRuang - 1].NPM);
+                        //     if (!hanyaAngka(daftarRuangan[pilihRuang - 1].NPM)) {
+                        //         cout << "NPM BERUPA ANGKA..." << endl;
+                        //         }
+                        // } while (!hanyaAngka(daftarRuangan[pilihRuang - 1].NPM));
+                        // daftarRuangan[pilihRuang - 1].status = "Terpakai";
+                        // this_thread::sleep_for(chrono::seconds(2));
                         
                     } else if (daftarRuangan[pilihRuang - 1].status == "Terpakai") {
                         cout << string(75, '=') << endl;
@@ -154,6 +172,12 @@ int main () {
                 cout << "MENU TIDAK ADA....";
                 this_thread::sleep_for(chrono::seconds(2));
             }
+            case 4:
+            system("cls");
+            garis();
+            cout << right << setw(31) << "Terimakasih..." << endl;
+            garis();
+            break;
 
         }
     } while (pilihMenu != 4);
